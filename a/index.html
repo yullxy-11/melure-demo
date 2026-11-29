@@ -37,6 +37,52 @@ html[data-time="night"] img{filter:brightness(.78)}
 .hero figure,.item figure,.band{position:relative}
 .hero figure::after,.item figure::after,.band::after{content:"";position:absolute;inset:0;background:var(--tint);opacity:var(--tintop);mix-blend-mode:soft-light;pointer-events:none}
 .band figcaption{z-index:1}
+/* ===== 商品の形をサイトに入れる3案（data-motif） ===== */
+.m{display:none}
+.ico{width:auto;fill:none;stroke:var(--mist);stroke-width:1.2;stroke-linejoin:round;transition:stroke 1.8s}
+/* 案1 しずく：美容液のしずく型 */
+html[data-motif="drop"] .concept .drop{width:22px;height:31px;background:var(--line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath d='M20 2C20 2 4 24 4 36a16 16 0 0 0 32 0C36 24 20 2 20 2Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath d='M20 2C20 2 4 24 4 36a16 16 0 0 0 32 0C36 24 20 2 20 2Z'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-motif="drop"] .concept,html[data-motif="drop"] .ritual{position:relative;overflow:hidden;isolation:isolate}
+html[data-motif="drop"] .concept::before,html[data-motif="drop"] .ritual::before{content:"";position:absolute;z-index:-1;width:min(520px,90vw);aspect-ratio:40/56;right:-12%;top:8%;background:var(--line);opacity:.45;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath d='M20 2C20 2 4 24 4 36a16 16 0 0 0 32 0C36 24 20 2 20 2Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath d='M20 2C20 2 4 24 4 36a16 16 0 0 0 32 0C36 24 20 2 20 2Z'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-motif="drop"] .ritual::before{right:auto;left:-14%;top:auto;bottom:-30%}
+html[data-motif="drop"] .ritual b{position:relative;isolation:isolate;width:40px;height:56px;display:grid;place-items:center;padding-top:16px;font-size:15px;color:var(--ink)}
+html[data-motif="drop"] .ritual b::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--line);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath d='M20 2C20 2 4 24 4 36a16 16 0 0 0 32 0C36 24 20 2 20 2Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath d='M20 2C20 2 4 24 4 36a16 16 0 0 0 32 0C36 24 20 2 20 2Z'/%3E%3C/svg%3E") center/contain no-repeat}
+html[data-motif="drop"] .ritual li{align-items:center}
+html[data-motif="drop"] .chap .en::before,html[data-motif="drop"] .item .no::before{content:"";display:inline-block;width:9px;height:13px;margin-right:10px;vertical-align:-1px;background:var(--mist);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath d='M20 2C20 2 4 24 4 36a16 16 0 0 0 32 0C36 24 20 2 20 2Z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath d='M20 2C20 2 4 24 4 36a16 16 0 0 0 32 0C36 24 20 2 20 2Z'/%3E%3C/svg%3E") center/contain no-repeat}
+/* 案2 泡：化粧水の中の泡と、写真のガラス玉 */
+.bubbles{position:fixed;inset:0;z-index:3;pointer-events:none;overflow:hidden;display:none}
+html[data-motif="bubble"] .bubbles{display:block}
+.bubbles i{position:absolute;bottom:-60px;border:1px solid var(--mist);border-radius:50%;opacity:.35;background:radial-gradient(circle at 32% 30%,rgba(255,255,255,.55),transparent 45%);animation:rise-b linear infinite}
+@keyframes rise-b{0%{transform:translate(0,0)}50%{transform:translate(14px,-55vh)}100%{transform:translate(-6px,-115vh)}}
+@media(prefers-reduced-motion:reduce){.bubbles i{animation:none;bottom:auto}}
+html[data-motif="bubble"] .concept .drop{width:auto;height:auto;background:none;display:flex;flex-direction:column;align-items:center;gap:10px}
+html[data-motif="bubble"] .concept .drop::before,html[data-motif="bubble"] .concept .drop::after{content:"";border:1px solid var(--mist);border-radius:50%}
+html[data-motif="bubble"] .concept .drop::before{width:8px;height:8px;opacity:.6}
+html[data-motif="bubble"] .concept .drop::after{width:16px;height:16px}
+html[data-motif="bubble"] .ritual b{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:15px}
+html[data-motif="bubble"] .ritual li{align-items:center}
+html[data-motif="bubble"] .chap .en::before,html[data-motif="bubble"] .item .no::before{content:"";display:inline-block;width:9px;height:9px;margin-right:10px;border:1px solid var(--mist);border-radius:50%}
+/* 案3 輪郭：4つの容器の線画 */
+html[data-motif="line"] .m-line{display:block}
+html[data-motif="line"] .concept .drop{display:none}
+.m-four{justify-content:center;align-items:flex-end;gap:22px;margin:0 auto 40px}
+html[data-motif="line"] .m-four{display:flex}
+.m-four .ico{height:96px}.m-four .ico.jar{height:44px}
+.item .ico{height:110px;margin-bottom:16px}.item .ico.jar{height:50px}
+.ritual .ico{height:46px;justify-self:end}.ritual .ico.jar{height:22px}
+html[data-motif="line"] .ritual li{grid-template-columns:64px 1fr 40px;align-items:center}
+html[data-motif="line"] .ritual .ico{display:block}
+html[data-motif="line"] .concept,html[data-motif="line"] .ritual{position:relative;overflow:hidden;isolation:isolate}
+.ico.big{position:absolute;z-index:-1;stroke:var(--line);stroke-width:.5;height:min(640px,120vw);right:-4%;top:6%}
+.ritual .ico.big{right:auto;left:-6%;top:auto;bottom:-18%;height:min(560px,110vw);justify-self:auto}
+html[data-motif="line"] .ico.big{display:block}
+/* 形の案の切りかえ */
+.motifs{position:fixed;right:16px;bottom:72px;z-index:5;display:flex;align-items:center;gap:2px;padding:4px 4px 4px 12px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.motifs small{font-size:11px;color:var(--mist);margin-right:4px;letter-spacing:.1em}
+.motifs button{all:unset;cursor:pointer;height:36px;padding:0 11px;border-radius:999px;display:grid;place-items:center;font-family:var(--jp);font-size:12px;letter-spacing:.06em;color:var(--mist)}
+.motifs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.motifs button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+
 
 /* 時間帯の切りかえボタン */
 .clock{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
@@ -182,6 +228,13 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="s-gel" viewBox="0 0 40 120"><path d="M7 6h26l-4 92H11z"/><path d="M7 12h26"/><rect x="11" y="98" width="18" height="16" rx="2"/></symbol>
+  <symbol id="s-lotion" viewBox="0 0 40 120"><rect x="17" y="4" width="10" height="7" rx="1.5"/><path d="M22 11v8"/><rect x="16" y="19" width="8" height="10" rx="1"/><path d="M14 29h12q5 0 5 6v74q0 7-6 7H15q-6 0-6-7V35q0-6 5-6z"/></symbol>
+  <symbol id="s-serum" viewBox="0 0 40 120"><rect x="15" y="10" width="10" height="26" rx="2"/><path d="M20 36C9 56 6 76 6 90a14 14 0 0 0 28 0c0-14-3-34-14-54z"/></symbol>
+  <symbol id="s-cream" viewBox="0 0 60 40"><path d="M5 12q25-10 50 0v5H5z"/><path d="M3 17h54v13q0 7-7 7H10q-7 0-7-7z"/></symbol>
+</svg>
+<div class="bubbles" aria-hidden="true"></div>
 <header class="head">
   <a class="logo" href="#top">mélure</a>
   <nav aria-label="ページ内">
@@ -202,8 +255,10 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
   </section>
 
   <section class="concept">
+    <svg class="ico m big" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-lotion"/></svg>
     <div class="wrap">
       <div class="drop" aria-hidden="true"></div>
+      <div class="m-four m" aria-hidden="true"><svg class="ico" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-gel"/></svg><svg class="ico" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-lotion"/></svg><svg class="ico" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-serum"/></svg><svg class="ico jar" viewBox="0 0 60 40" aria-hidden="true"><use href="#s-cream"/></svg></div>
       <p class="en">concept</p>
       <h2>足すよりも、澄ませる。</h2>
       <p>朝いちばんの水にふれたときの、あの静けさ。</p>
@@ -270,6 +325,7 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
     <article class="item">
       <figure><img src="../images/gel.webp?v=4" alt="cleansing gel のすりガラスのような半透明のチューブ。石とガラス玉のそばに立っている" loading="lazy"></figure>
       <div class="body">
+        <svg class="ico m m-line" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-gel"/></svg>
         <p class="no">i.</p>
         <h3>cleansing gel</h3>
         <p class="jp">洗顔ジェル</p>
@@ -281,6 +337,7 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
     <article class="item">
       <figure><img src="../images/lotion.webp?v=3" alt="skin lotion の細く背の高い透明なポンプボトル。中に細かな泡が見える" loading="lazy"></figure>
       <div class="body">
+        <svg class="ico m m-line" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-lotion"/></svg>
         <p class="no">ii.</p>
         <h3>skin lotion</h3>
         <p class="jp">化粧水</p>
@@ -292,6 +349,7 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
     <article class="item">
       <figure><img src="../images/serum.webp?v=3" alt="serum の下がふくらんだ、しずく型の透明なボトル" loading="lazy"></figure>
       <div class="body">
+        <svg class="ico m m-line" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-serum"/></svg>
         <p class="no">iii.</p>
         <h3>serum</h3>
         <p class="jp">美容液</p>
@@ -303,6 +361,7 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
     <article class="item">
       <figure><img src="../images/cream.webp?v=2" alt="cream の丸い容器。透明なふたと白いクリーム" loading="lazy"></figure>
       <div class="body">
+        <svg class="ico m m-line jar" viewBox="0 0 60 40" aria-hidden="true"><use href="#s-cream"/></svg>
         <p class="no">iv.</p>
         <h3>cream</h3>
         <p class="jp">保湿クリーム</p>
@@ -313,13 +372,14 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
   </section>
 
   <section class="ritual" id="ritual">
+    <svg class="ico m big" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-serum"/></svg>
     <div class="wrap">
       <h2>四つの、順番。</h2>
       <ol>
-        <li><b>i.</b><div>落とす<span>cleansing gel</span></div></li>
-        <li><b>ii.</b><div>与える<span>skin lotion</span></div></li>
-        <li><b>iii.</b><div>満たす<span>serum</span></div></li>
-        <li><b>iv.</b><div>保つ<span>cream</span></div></li>
+        <li><b>i.</b><div>落とす<span>cleansing gel</span></div><svg class="ico m m-line" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-gel"/></svg></li>
+        <li><b>ii.</b><div>与える<span>skin lotion</span></div><svg class="ico m m-line" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-lotion"/></svg></li>
+        <li><b>iii.</b><div>満たす<span>serum</span></div><svg class="ico m m-line" viewBox="0 0 40 120" aria-hidden="true"><use href="#s-serum"/></svg></li>
+        <li><b>iv.</b><div>保つ<span>cream</span></div><svg class="ico m m-line jar" viewBox="0 0 60 40" aria-hidden="true"><use href="#s-cream"/></svg></li>
       </ol>
     </div>
   </section>
@@ -337,6 +397,13 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
   <p>このページは架空ブランドのデモサイトです。</p>
 </footer>
 
+<div class="motifs" role="group" aria-label="商品の形の案を切りかえる">
+  <small>形</small>
+  <button type="button" data-m="none" aria-pressed="true">なし</button>
+  <button type="button" data-m="drop" aria-pressed="false" title="案1　しずく（美容液の形）">しずく</button>
+  <button type="button" data-m="bubble" aria-pressed="false" title="案2　泡（化粧水の泡・ガラス玉）">泡</button>
+  <button type="button" data-m="line" aria-pressed="false" title="案3　輪郭（4つの容器の線画）">輪郭</button>
+</div>
 <div class="clock" role="group" aria-label="時間帯の色を切りかえる">
   <button type="button" class="now" data-t="auto" aria-pressed="true" title="今の時間の色">now</button>
   <button type="button" data-t="morning" aria-pressed="false" title="朝（5〜11時）">朝</button>
@@ -359,6 +426,20 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
   document.querySelector(".clock").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;mode=b.dataset.t;apply();});
   setInterval(function(){if(mode==="auto")apply();},60000);
   apply();
+})();
+</script>
+<script>
+(function(){
+  var root=document.documentElement, box=document.querySelector(".bubbles");
+  for(var n=0;n<16;n++){var b=document.createElement("i"),z=6+Math.random()*26;
+    b.style.cssText="width:"+z+"px;height:"+z+"px;left:"+(Math.random()*100)+"%;animation-duration:"+(16+Math.random()*18)+"s;animation-delay:-"+(Math.random()*30)+"s";
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches){b.style.top=(Math.random()*100)+"%";}
+    box.appendChild(b);}
+  var q=new URLSearchParams(location.search).get("m");
+  function set(m){if(m==="none")delete root.dataset.motif;else root.dataset.motif=m;
+    document.querySelectorAll(".motifs button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.m===m));});}
+  document.querySelector(".motifs").addEventListener("click",function(e){var b=e.target.closest("button");if(b)set(b.dataset.m);});
+  set(["drop","bubble","line"].indexOf(q)>=0?q:"none");
 })();
 </script>
 </body>
