@@ -28,7 +28,8 @@
 html{transition:--ice 1.8s ease,--paper 1.8s ease,--ink 1.8s ease,--mist 1.8s ease,--line 1.8s ease,--sky 1.8s ease,--fig 1.8s ease,--tint 1.8s ease,--tintop 1.8s ease}
 /* 時間帯の色。朝＝朝焼けのうす桃が上に残る */
 html[data-time="day"]{--ice:#E9F2F8;--paper:#F6FAFD;--ink:#1F2D3A;--mist:#5B7286;--line:#CADCEA;--sky:#B4D8F0;--fig:#D8E8F3;--tint:#A9D6F2;--tintop:.4}
-html[data-time="evening"]{--ice:#F1E1D2;--paper:#F7ECE1;--ink:#3B2C24;--mist:#7A6253;--line:#E0C9B5;--sky:#E9A585;--fig:#ECD6C2;--tint:#F2A577;--tintop:.5}
+html[data-time="morning"]{--ice:#F4EBEC;--paper:#FBF5F5;--ink:#2F2B33;--mist:#7A7182;--line:#E5D4D8;--sky:#F3BDB1;--fig:#EFDFDF;--tint:#FFB3A0;--tintop:.55}
+html[data-time="evening"]{--ice:#EFD3BD;--paper:#F6E2D0;--ink:#3A281E;--mist:#735445;--line:#DDB99E;--sky:#DB7F55;--fig:#EDCBAE;--tint:#F5843F;--tintop:.65}
 html[data-time="night"]{--ice:#0E1318;--paper:#141B22;--ink:#E3E9EE;--mist:#8E9CAA;--line:#28323B;--sky:#04070B;--fig:#18212A;--tint:#24486E;--tintop:.7}
 img{transition:filter 1.8s ease}
 html[data-time="night"] img{filter:brightness(.78)}
@@ -59,7 +60,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .head nav a:hover{border-color:var(--ink)}
 
 /* hero */
-.hero{position:relative;padding:96px 24px 56px;background:linear-gradient(var(--sky),var(--ice) 70%)}
+.hero{position:relative;padding:96px 24px 56px;background:linear-gradient(var(--sky),var(--ice) 88%)}
 .hero-in{max-width:1080px;margin:0 auto;display:grid;gap:36px}
 .hero figure{position:relative}
 .hero figure img{aspect-ratio:5/4;object-fit:cover}
