@@ -13,7 +13,21 @@
   --ice:#EEF1F4; --paper:#F7F8FA; --ink:#2B3138; --mist:#7C8C9C; --line:#CFD6DD;
   --jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --en:"Cormorant Garamond","Shippori Mincho",serif;
+  --sky:#E3E8ED; --fig:#DCE2E8;
 }
+/* 時間帯の色（朝はもとの色） */
+html[data-time="day"]{--ice:#F3F7FA;--paper:#FFFFFF;--ink:#25303B;--mist:#667C90;--line:#D3DEE7;--sky:#D6E8F4;--fig:#E1EBF2}
+html[data-time="evening"]{--ice:#F2EAE1;--paper:#F8F2EC;--ink:#3A3029;--mist:#7D6A5A;--line:#DCCDBE;--sky:#EACFB4;--fig:#E7D9CB}
+html[data-time="night"]{--ice:#0F1419;--paper:#151B21;--ink:#E3E9EE;--mist:#8E9CAA;--line:#2A343D;--sky:#090C10;--fig:#1B232B}
+html[data-time="night"] img{filter:brightness(.8)}
+body,.concept,.ritual,.item figure,.clock{transition:background-color 1.2s ease,color 1.2s ease,border-color 1.2s ease}
+
+/* 時間帯の切りかえボタン */
+.clock{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.clock button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--jp);font-size:13px;letter-spacing:0;color:var(--mist)}
+.clock button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.clock button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.clock .now{font-family:var(--en);font-size:12px;letter-spacing:.06em}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--ice);color:var(--ink);font-family:var(--jp);font-size:15px;line-height:2.1;letter-spacing:.08em;-webkit-font-smoothing:antialiased}
@@ -30,7 +44,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .head nav a:hover{border-color:var(--ink)}
 
 /* hero */
-.hero{position:relative;padding:96px 24px 56px;background:linear-gradient(#E3E8ED,var(--ice))}
+.hero{position:relative;padding:96px 24px 56px;background:linear-gradient(var(--sky),var(--ice));transition:background 1.2s}
 .hero-in{max-width:1080px;margin:0 auto;display:grid;gap:36px}
 .hero figure{position:relative}
 .hero figure img{aspect-ratio:5/4;object-fit:cover}
@@ -53,7 +67,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .items>header .en{font-size:28px;letter-spacing:.3em}
 .items>header p{color:var(--mist);font-size:13px}
 .item{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;margin-bottom:80px}
-.item figure{background:#DCE2E8}
+.item figure{background:var(--fig)}
 .item figure img{aspect-ratio:1/1;object-fit:contain}
 .item .no{font-family:var(--en);font-style:italic;color:var(--mist);font-size:15px;letter-spacing:.1em}
 .item h3{font-family:var(--en);font-weight:300;font-size:21px;letter-spacing:.14em;line-height:1.4;margin:4px 0 2px}
@@ -88,7 +102,7 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
 .chap p{margin-bottom:1.6em}
 .band{position:relative;margin:24px 0}
 .band img{height:68svh;min-height:380px;object-fit:cover;object-position:8% 60%}
-.band figcaption{position:absolute;right:24px;top:32px;writing-mode:vertical-rl;font-size:17px;letter-spacing:.34em;line-height:2.2;color:var(--ink)}
+.band figcaption{position:absolute;right:24px;top:32px;writing-mode:vertical-rl;font-size:17px;letter-spacing:.34em;line-height:2.2;color:#2B3138}
 .origin{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:4em 1fr;gap:4px 12px;font-size:13px;line-height:2}
 .origin dt{color:var(--mist);letter-spacing:.3em}
 .origin dd{margin:0}
@@ -145,6 +159,10 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
 </style>
+<script>
+/* 読みこみ前に今の時間帯を入れて、色のちらつきを防ぐ */
+(function(){var h=new Date().getHours();document.documentElement.dataset.time=h>=5&&h<11?"morning":h>=11&&h<17?"day":h>=17&&h<19?"evening":"night";})();
+</script>
 </head>
 <body>
 
@@ -160,7 +178,7 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
     <div class="hero-in">
       <figure><img src="../images/hero.webp?v=4" width="1402" height="1122" alt="mélure の4つの容器。美容液、化粧水、クリーム、洗顔ジェルが光の中に並ぶ"></figure>
       <div class="copy">
-        <h1>澄んでいく、<br>という手入れ。</h1>
+        <h1 id="tagline">澄んでいく、<br>という手入れ。</h1>
         <p>水のように、静かに。<br>肌にふれる四つのかたち。</p>
       </div>
     </div>
@@ -291,7 +309,7 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
   </section>
 
   <section class="info wrap">
-    <p class="last">澄んでいく、という手入れ。</p>
+    <p class="last" id="lastline">澄んでいく、という手入れ。</p>
     <p class="en sign">mélure</p>
     <a class="more en" href="../b/index.html">products &amp; how to</a>
     <p class="note">商品と使い方は、プロモーションサイトへ。</p>
@@ -302,5 +320,30 @@ footer .logo{display:block;color:var(--ink);margin-bottom:12px}
   <a class="logo" href="#top">mélure</a>
   <p>このページは架空ブランドのデモサイトです。</p>
 </footer>
+
+<div class="clock" role="group" aria-label="時間帯の色を切りかえる">
+  <button type="button" class="now" data-t="auto" aria-pressed="true" title="今の時間の色">now</button>
+  <button type="button" data-t="morning" aria-pressed="false" title="朝（5〜11時）">朝</button>
+  <button type="button" data-t="day" aria-pressed="false" title="昼（11〜17時）">昼</button>
+  <button type="button" data-t="evening" aria-pressed="false" title="夕方（17〜19時）">夕</button>
+  <button type="button" data-t="night" aria-pressed="false" title="夜（19〜5時）">夜</button>
+</div>
+<script>
+(function(){
+  var root=document.documentElement, mode="auto";
+  var tag=document.getElementById("tagline"), last=document.getElementById("lastline");
+  var copy={day:["澄んでいく、<br>という手入れ。","澄んでいく、という手入れ。"],night:["一日を、<br>ほどく水。","一日を、ほどく水。"]};
+  function nowSlot(){var h=new Date().getHours();return h>=5&&h<11?"morning":h>=11&&h<17?"day":h>=17&&h<19?"evening":"night";}
+  function apply(){
+    var t=mode==="auto"?nowSlot():mode, c=t==="night"?copy.night:copy.day;
+    root.dataset.time=t;
+    if(tag.innerHTML!==c[0]){tag.innerHTML=c[0];last.textContent=c[1];}
+    document.querySelectorAll(".clock button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.t===mode));});
+  }
+  document.querySelector(".clock").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;mode=b.dataset.t;apply();});
+  setInterval(function(){if(mode==="auto")apply();},60000);
+  apply();
+})();
+</script>
 </body>
 </html>
