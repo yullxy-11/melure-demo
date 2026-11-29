@@ -37,6 +37,142 @@ html[data-time="night"] img{filter:brightness(.78)}
 .hero figure,.item figure,.band{position:relative}
 .hero figure::after,.item figure::after,.band::after{content:"";position:absolute;inset:0;background:var(--tint);opacity:var(--tintop);mix-blend-mode:soft-light;pointer-events:none}
 .band figcaption{z-index:1}
+/* 時間帯の切りかえボタン */
+.clock{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.clock button{all:unset;cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--jp);font-size:13px;letter-spacing:0;color:var(--mist)}
+.clock button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.clock button:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.clock .now{font-family:var(--en);font-size:12px;letter-spacing:.06em}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--ice);color:var(--ink);font-family:var(--jp);font-size:15px;line-height:2.1;letter-spacing:.08em;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.en{font-family:var(--en);letter-spacing:.22em;font-weight:300}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* header */
+.head{position:absolute;inset:0 0 auto 0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px 24px}
+.logo{font-family:var(--en);font-size:24px;letter-spacing:.28em;text-decoration:none;font-weight:300}
+.head nav a{font-family:var(--en);font-size:13px;letter-spacing:.2em;text-decoration:none;margin-left:20px;padding:10px 0;border-bottom:1px solid transparent}
+.head nav a:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:96px 24px 56px;background:linear-gradient(var(--sky),var(--ice) 88%)}
+.hero-in{max-width:1080px;margin:0 auto;display:grid;gap:36px}
+.hero figure{position:relative}
+.hero figure img{aspect-ratio:5/4;object-fit:cover}
+.hero h1{font-weight:400;font-size:clamp(26px,7vw,40px);line-height:1.9;letter-spacing:.24em}
+.hero p{margin-top:20px;color:var(--mist);font-size:14px}
+.more{display:inline-block;margin-top:32px;font-family:var(--en);letter-spacing:.24em;font-size:14px;text-decoration:none;padding:6px 0 10px;border-bottom:1px solid var(--ink)}
+.more::after{content:"";display:inline-block;width:28px;height:1px;background:var(--ink);vertical-align:middle;margin-left:14px;transition:width .4s}
+.more:hover::after{width:48px}
+
+/* concept */
+.concept{padding:96px 0;background:var(--paper);text-align:center}
+.concept .en{color:var(--mist);font-size:13px}
+.concept h2{font-weight:400;font-size:20px;letter-spacing:.2em;margin:20px 0 36px}
+.concept p{max-width:26em;margin:0 auto 1.6em;text-align:left}
+.drop{width:1px;height:64px;background:var(--line);margin:0 auto 40px}
+
+/* products */
+.items{padding-block:96px 40px}
+.items>header{text-align:center;margin-bottom:64px}
+.items>header .en{font-size:28px;letter-spacing:.3em}
+.items>header p{color:var(--mist);font-size:13px}
+.item{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;margin-bottom:80px}
+.item figure{background:var(--fig)}
+.item figure img{aspect-ratio:1/1;object-fit:contain}
+.item .no{font-family:var(--en);font-style:italic;color:var(--mist);font-size:15px;letter-spacing:.1em}
+.item h3{font-family:var(--en);font-weight:300;font-size:21px;letter-spacing:.14em;line-height:1.4;margin:4px 0 2px}
+.item .jp{font-size:12px;color:var(--mist);letter-spacing:.2em}
+.item .lead{font-size:17px;letter-spacing:.2em;margin:18px 0 8px}
+.item .txt{font-size:13.5px;line-height:2}
+.item dl{margin-top:16px;font-size:12px;color:var(--mist);border-top:1px solid var(--line);padding-top:10px;display:flex;gap:18px;flex-wrap:wrap}
+.item dl div{display:flex;gap:8px}
+
+/* ritual */
+.ritual{background:var(--paper);padding:88px 0}
+.ritual h2{font-weight:400;font-size:19px;letter-spacing:.24em;text-align:center;margin-bottom:48px}
+.ritual ol{list-style:none;padding:0;max-width:520px;margin:0 auto}
+.ritual li{display:grid;grid-template-columns:64px 1fr;padding:18px 0;border-top:1px solid var(--line);align-items:baseline}
+.ritual li:last-child{border-bottom:1px solid var(--line)}
+.ritual b{font-family:var(--en);font-weight:300;font-style:italic;color:var(--mist);font-size:18px}
+.ritual span{display:block;font-size:12px;color:var(--mist)}
+
+/* info */
+.info{padding-block:96px;text-align:center}
+.info .en{font-size:28px;letter-spacing:.3em}
+.info p{margin-top:20px;font-size:13.5px}
+.info .box{display:inline-block;margin-top:32px;padding:18px 32px;border:1px solid var(--ink);font-size:13px;letter-spacing:.2em}
+footer{border-top:1px solid var(--line);padding:32px 24px 48px;text-align:center;font-size:11px;color:var(--mist)}
+footer .logo{display:block;color:var(--ink);margin-bottom:12px}
+
+/* story（ブランドの話） */
+.story{padding:40px 0 0}
+.chap{max-width:26em;margin:0 auto;padding:72px 0}
+.chap .en{color:var(--mist);font-size:13px;font-style:italic;letter-spacing:.16em}
+.chap h2{font-weight:400;font-size:21px;letter-spacing:.24em;margin:14px 0 30px}
+.chap p{margin-bottom:1.6em}
+.band{position:relative;margin:24px 0}
+.band img{height:68svh;min-height:380px;object-fit:cover;object-position:8% 60%}
+.band figcaption{position:absolute;right:24px;top:32px;writing-mode:vertical-rl;font-size:17px;letter-spacing:.34em;line-height:2.2;color:#2B3138}
+.origin{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:4em 1fr;gap:4px 12px;font-size:13px;line-height:2}
+.origin dt{color:var(--mist);letter-spacing:.3em}
+.origin dd{margin:0}
+.origin i{font-family:var(--en);font-style:italic;font-size:15px;letter-spacing:.06em}
+/* topics */
+.topics{padding-block:96px 0}
+.topics h2{font-size:28px;letter-spacing:.3em;text-align:center;margin-bottom:40px}
+.topics ul{list-style:none;padding:0;max-width:640px;margin:0 auto;border-top:1px solid var(--line)}
+.topics li{display:grid;grid-template-columns:1fr;gap:2px;padding:18px 4px;border-bottom:1px solid var(--line)}
+.topics time,.topics .soon{font-family:var(--en);font-size:14px;letter-spacing:.16em;color:var(--mist)}
+.topics .soon{font-family:var(--jp);font-size:12px}
+.topics a,.topics p{font-size:14px;line-height:1.9;margin:0}
+.topics a{text-decoration:none;background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 1px no-repeat;transition:background-size .4s}
+.topics a:hover{background-size:100% 1px}
+.vows{list-style:none;padding:0}
+.vows li{padding:22px 0;border-top:1px solid var(--line)}
+.vows li:last-child{border-bottom:1px solid var(--line)}
+.vows b{display:block;font-weight:400;font-size:17px;letter-spacing:.24em}
+.vows span{font-size:13px;color:var(--mist)}
+.info .last{font-size:clamp(16px,4.5vw,28px);letter-spacing:.2em;margin:0;white-space:nowrap}
+.info .sign{font-size:20px;color:var(--mist);margin-top:18px}
+.info .more{margin-top:56px;font-size:14px;letter-spacing:.24em}
+.info .note{font-size:12px;color:var(--mist);margin-top:14px}
+
+@media(min-width:768px){
+  body{font-size:16px}
+  .head{padding:28px 48px}
+  .hero{padding:120px 48px 96px}
+  .hero-in{grid-template-columns:1fr 150px;gap:64px;align-items:center}
+  .hero .copy{writing-mode:vertical-rl;height:460px;justify-self:center}
+  .hero h1{font-size:34px;line-height:2.1;letter-spacing:.34em}
+  .hero p{margin:0 28px 0 0;line-height:2.4}
+  .more{writing-mode:horizontal-tb;position:absolute;left:48px;bottom:40px;margin:0}
+  .concept{padding:150px 0}
+  .concept p{text-align:center;max-width:none}
+  .topics{padding-top:150px}
+  .topics li{grid-template-columns:9em 1fr;align-items:baseline;padding:20px 8px}
+  .items{padding-top:150px}
+  .item,.item:nth-child(odd){grid-template-columns:1fr 1fr;gap:80px;margin-bottom:140px}
+  .item figure{width:100%;max-width:440px;justify-self:end}
+  .item:nth-child(odd) figure{order:2}
+  .item:nth-child(odd) figure{justify-self:start}
+  .item:nth-child(odd) .body{justify-self:end;text-align:left}
+  .item .body{max-width:340px}
+  .item h3{font-size:34px}
+  .chap{padding:120px 0}.chap h2{font-size:26px}
+  .band figcaption{right:12%;top:80px;font-size:22px}
+  .info .more{position:static;writing-mode:horizontal-tb}
+  .ritual{padding:130px 0}.info{padding-block:150px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .hero figure,.hero .copy{animation:rise 1.6s ease both}
+  .hero .copy{animation-delay:.4s}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
 </style>
 <script>
 /* 読みこみ前に今の時間帯を入れて、色のちらつきを防ぐ */
