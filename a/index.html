@@ -13,14 +13,29 @@
   --ice:#EEF1F4; --paper:#F7F8FA; --ink:#2B3138; --mist:#7C8C9C; --line:#CFD6DD;
   --jp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
   --en:"Cormorant Garamond","Shippori Mincho",serif;
-  --sky:#E3E8ED; --fig:#DCE2E8;
+  --sky:#F0DCD6; --fig:#E4E1E6; --tint:#F6C8BC; --tintop:.35;
 }
-/* 時間帯の色（朝はもとの色） */
-html[data-time="day"]{--ice:#F3F7FA;--paper:#FFFFFF;--ink:#25303B;--mist:#667C90;--line:#D3DEE7;--sky:#D6E8F4;--fig:#E1EBF2}
-html[data-time="evening"]{--ice:#F2EAE1;--paper:#F8F2EC;--ink:#3A3029;--mist:#7D6A5A;--line:#DCCDBE;--sky:#EACFB4;--fig:#E7D9CB}
-html[data-time="night"]{--ice:#0F1419;--paper:#151B21;--ink:#E3E9EE;--mist:#8E9CAA;--line:#2A343D;--sky:#090C10;--fig:#1B232B}
-html[data-time="night"] img{filter:brightness(.8)}
-body,.concept,.ritual,.item figure,.clock{transition:background-color 1.2s ease,color 1.2s ease,border-color 1.2s ease}
+/* 色そのものをゆっくり変えるための登録（グラデーションも一緒に移る） */
+@property --ice{syntax:"<color>";inherits:true;initial-value:#EEF1F4}
+@property --paper{syntax:"<color>";inherits:true;initial-value:#F7F8FA}
+@property --ink{syntax:"<color>";inherits:true;initial-value:#2B3138}
+@property --mist{syntax:"<color>";inherits:true;initial-value:#7C8C9C}
+@property --line{syntax:"<color>";inherits:true;initial-value:#CFD6DD}
+@property --sky{syntax:"<color>";inherits:true;initial-value:#F0DCD6}
+@property --fig{syntax:"<color>";inherits:true;initial-value:#E4E1E6}
+@property --tint{syntax:"<color>";inherits:true;initial-value:#F6C8BC}
+@property --tintop{syntax:"<number>";inherits:true;initial-value:.35}
+html{transition:--ice 1.8s ease,--paper 1.8s ease,--ink 1.8s ease,--mist 1.8s ease,--line 1.8s ease,--sky 1.8s ease,--fig 1.8s ease,--tint 1.8s ease,--tintop 1.8s ease}
+/* 時間帯の色。朝＝朝焼けのうす桃が上に残る */
+html[data-time="day"]{--ice:#E9F2F8;--paper:#F6FAFD;--ink:#1F2D3A;--mist:#5B7286;--line:#CADCEA;--sky:#B4D8F0;--fig:#D8E8F3;--tint:#A9D6F2;--tintop:.4}
+html[data-time="evening"]{--ice:#F1E1D2;--paper:#F7ECE1;--ink:#3B2C24;--mist:#7A6253;--line:#E0C9B5;--sky:#E9A585;--fig:#ECD6C2;--tint:#F2A577;--tintop:.5}
+html[data-time="night"]{--ice:#0E1318;--paper:#141B22;--ink:#E3E9EE;--mist:#8E9CAA;--line:#28323B;--sky:#04070B;--fig:#18212A;--tint:#24486E;--tintop:.7}
+img{transition:filter 1.8s ease}
+html[data-time="night"] img{filter:brightness(.78)}
+/* 写真にも、その時間の光をうすくのせる */
+.hero figure,.item figure,.band{position:relative}
+.hero figure::after,.item figure::after,.band::after{content:"";position:absolute;inset:0;background:var(--tint);opacity:var(--tintop);mix-blend-mode:soft-light;pointer-events:none}
+.band figcaption{z-index:1}
 
 /* 時間帯の切りかえボタン */
 .clock{position:fixed;right:16px;bottom:16px;z-index:5;display:flex;gap:2px;padding:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
@@ -44,7 +59,7 @@ a:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
 .head nav a:hover{border-color:var(--ink)}
 
 /* hero */
-.hero{position:relative;padding:96px 24px 56px;background:linear-gradient(var(--sky),var(--ice));transition:background 1.2s}
+.hero{position:relative;padding:96px 24px 56px;background:linear-gradient(var(--sky),var(--ice) 70%)}
 .hero-in{max-width:1080px;margin:0 auto;display:grid;gap:36px}
 .hero figure{position:relative}
 .hero figure img{aspect-ratio:5/4;object-fit:cover}
